@@ -10,3 +10,5 @@ cart_host: cart.joindevsecops.shop
 shipping_host: shipping.joindevsecops.shop
 payment_host: payment.joindevsecops.shop
 mysql_root_password: RoboShop@1
+shipping_db_user: shipping
+shipping_db-password: RoboShop@1
