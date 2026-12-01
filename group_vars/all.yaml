@@ -9,3 +9,4 @@ user_host: user.joindevsecops.shop
 cart_host: cart.joindevsecops.shop
 shipping_host: shipping.joindevsecops.shop
 payment_host: payment.joindevsecops.shop
+mysql_root_password: RoboShop@1
