@@ -13,21 +13,21 @@
       state: present
   
 
-  - name: find java25 path
-    shell: readlink -f $(ls /usr/lib/jvm/java-25-openjdk*/bin/java | head -1)
-    register: java25
+  # - name: find java25 path
+  #   shell: readlink -f $(ls /usr/lib/jvm/java-25-openjdk*/bin/java | head -1)
+  #   register: java25
 
-  - name: print the output
-    debug:
-      msg: "{{ java25 }}"
+  # - name: print the output
+  #   debug:
+  #     msg: "{{ java25 }}"t4\
 
-  - name: make java25 as default
-    command: alternatives --set java {{ java25.stdout }}
+  # - name: make java25 as default
+  #   command: alternatives --set java {{ java25.stdout }}
 
-  - name: set JAVA_HOME
-    copy:
-      content: "export JAVA_HOME={{ java25.stdout | dirname | dirname }}"
-      dest: /etc/profile.d/java.sh
+  # - name: set JAVA_HOME
+  #   copy:
+  #     content: "export JAVA_HOME={{ java25.stdout | dirname | dirname }}"
+  #     dest: /etc/profile.d/java.sh
 
   - name: create roboshop system user
     user:
@@ -64,10 +64,19 @@
        dest: /app
        remote_src: yes
 
+  - name: mvn version without JAVA_HOME
+    command: mvn --version
+    args:
+       chdir: /app
+    register: mvn_default
 
-  - name: install independencies
+  - name: print mvn version without JAVA_HOME
+    debug:
+      msg: "{{ mvn_default.stdout_lines }}"
+
+  - name: bulid shipping
     command: mvn clean package
     args:
       chdir: /app
-    environment:
-      MAVEN_OPTS= "-Djdk.tls.namedGroups=\"secp256r1,ffdhe2048\""
+    # environment:
+    #   MAVEN_OPTS= "-Djdk.tls.namedGroups=\"secp256r1,ffdhe2048\""
